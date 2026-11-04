@@ -48,6 +48,7 @@ const PROJECTS = [
 
   {id:'motion-01',title:'Church Advert',category:'motion',label:'Motion Graphics',type:'youtube',src:'ET58YflUUX8',thumbnail:'assets/motion/motion-1.png', url:'https://youtu.be/ET58YflUUX8',description:'Animated social content combining typography, timing and visual transitions.',tools:'Capcut / Premiere Pro'},
   {id:'motion-02',title:'ProEducArt',category:'motion',label:'Motion Graphics',type:'youtube',src:'PI5UREqa0-E', thumbnail:'assets/motion/motion-2.jpg', url:'https://youtu.be/PI5UREqa0-E', description:'Motion-led educational/promotional content.',tools:'Capcut / Premiere Pro'},
+  {id:'motion-03',title:'Motion Graphics Reel',category:'motion',label:'Motion Graphics / Instagram Reel',type:'instagram',src:'DfQU_sKKIUK',url:'https://www.instagram.com/reel/DfQU_sKKIUK/',description:'A motion graphics project published on Instagram. Open the embedded reel to watch the original video.',tools:'Motion Graphics'},
   
 
   {id:'3d-04',title:'Character Posing Animation',category:'3d',label:'3D / Character Animation',type:'video',src:'assets/Posing Animation.mkv',poster:'assets/posing-animation-thumb.jpg',description:'A short character animation study focused on posing and body language. The model moves through a series of distinct poses, using balance, silhouette and controlled movement to explore character presentation.',tools:'Blender'},
@@ -82,6 +83,7 @@ Object.entries(CATEGORY_LABELS).forEach(([key,label])=>{
 
 function mediaMarkup(p){
   if(p.type==='youtube') return `<button class="project-media media-button youtube-thumb" data-id="${p.id}" aria-label="Watch ${p.title}"><img src="${p.thumbnail || `https://img.youtube.com/vi/${p.src}/hqdefault.jpg`}" alt="${p.title} YouTube thumbnail" loading="lazy"><span class="youtube-overlay"><span class="youtube-play">▶</span><small>WATCH</small></span></button>`;
+  if(p.type==='instagram') return `<div class="project-media instagram-project"><iframe src="https://www.instagram.com/reel/${p.src}/embed/" title="${p.title}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
   if(p.type==='video') return `<button class="project-media media-button" data-id="${p.id}" aria-label="Open ${p.title}"><video muted playsinline preload="metadata" poster="${p.poster||''}"><source src="${p.src}"></video><span class="play-badge">▶</span></button>`;
   return `<button class="project-media media-button" data-id="${p.id}" aria-label="Open ${p.title}"><img src="${p.src}" alt="${p.title}" loading="lazy"></button>`;
 }
@@ -108,7 +110,7 @@ function openMedia(p){
 }
 function openProjectDetails(p){
   const box=document.getElementById('detailModal'),content=document.getElementById('detailContent');
-  content.innerHTML=`<div class="detail-media">${p.type==='video'?`<video controls poster="${p.poster||''}"><source src="${p.src}" type="video/mp4"></video>`:p.type==='youtube'?`<div class="yt-wrap"><iframe src="https://www.youtube.com/embed/${p.src}?rel=0&modestbranding=1" title="${p.title}" allowfullscreen></iframe></div>`:`<img src="${p.src}" alt="${p.title}">`}</div><div class="detail-copy"><div class="section-kicker">${p.label}</div><h2>${p.title}</h2><p>${p.description||''}</p><p class="detail-tools"><strong>Tools</strong>${p.tools||'—'}</p>${p.url?`<a class="button primary" href="${p.url}" target="_blank" rel="noopener">${p.linkLabel||"Visit live website ↗"}</a>`:''}</div>`;
+  content.innerHTML=`<div class="detail-media">${p.type==='video'?`<video controls poster="${p.poster||''}"><source src="${p.src}" type="video/mp4"></video>`:p.type==='youtube'?`<div class="yt-wrap"><iframe src="https://www.youtube.com/embed/${p.src}?rel=0&modestbranding=1" title="${p.title}" allowfullscreen></iframe></div>`:p.type==='instagram'?`<div class="instagram-detail"><iframe src="https://www.instagram.com/reel/${p.src}/embed/" title="${p.title}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>`:`<img src="${p.src}" alt="${p.title}">`}</div><div class="detail-copy"><div class="section-kicker">${p.label}</div><h2>${p.title}</h2><p>${p.description||''}</p><p class="detail-tools"><strong>Tools</strong>${p.tools||'—'}</p>${p.url?`<a class="button primary" href="${p.url}" target="_blank" rel="noopener">${p.linkLabel||"Visit live website ↗"}</a>`:''}</div>`;
   box.classList.add('open');box.setAttribute('aria-hidden','false');
 }
 function closeLayer(id){const box=document.getElementById(id);box.classList.remove('open');box.setAttribute('aria-hidden','true');box.querySelector('[id$="Content"]')?.replaceChildren();}
