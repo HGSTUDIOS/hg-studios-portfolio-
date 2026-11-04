@@ -7,9 +7,17 @@
   Supported types: image, video, youtube.
 */
 const PROJECTS = [
-  {id:'still-01',title:'Wedding Anniversary Creative',category:'still',label:'Still / Design',type:'image',src:'assets/still-01.webp',description:'A social and event-focused visual composition.',tools:'Photoshop / CorelDRAW'},
-  {id:'still-02',title:'Editorial Layout',category:'still',label:'Still / Design',type:'image',src:'assets/still-02.webp',description:'Editorial-style composition built for clear visual hierarchy.',tools:'Photoshop / CorelDRAW'},
-  {id:'still-03',title:'Campaign Creative',category:'still',label:'Still / Design',type:'image',src:'assets/still-03.webp',description:'Promotional creative designed for social communication.',tools:'Photoshop / CorelDRAW'},
+{id:'still-01',title:'Wedding Anniversary Creative',category:'still',label:'Still / Design',type:'image',src:'assets/still-01.webp',description:'A social and event-focused visual composition.',tools:'Photoshop / CorelDRAW'},
+{id:'still-02',title:'Editorial Layout',category:'still',label:'Still / Design',type:'image',src:'assets/still-02.webp',description:'Editorial-style composition built for clear visual hierarchy.',tools:'Photoshop / CorelDRAW'},
+{id:'still-03',title:'Campaign Creative',category:'still',label:'Still / Design',type:'image',src:'assets/still-03.webp',description:'Promotional creative designed for social communication.',tools:'Photoshop / CorelDRAW'},
+{id:'still-21',title:'OBW Studios — Professional Videography Services',category:'still',label:'Graphic Design / Promotional Campaign',type:'image',src:'assets/still-21.webp',description:'A promotional flyer for OBW Studios showcasing professional videography services, event coverage, fashion and lifestyle shoots, brand shoots, content creation and video editing. The composition uses a cinematic equipment-led visual direction with a strong service hierarchy.',tools:'Photoshop / CorelDRAW'},
+{id:'still-22',title:'OBW Studios — Videography Campaign',category:'still',label:'Graphic Design / Promotional Campaign',type:'image',src:'assets/still-22.webp',description:'An alternative videography campaign creative that places the subject and camera setup at the centre of the visual story while maintaining clear service information and contact details.',tools:'Photoshop / CorelDRAW'},
+{id:'still-23',title:'RosheAgro — Fresh from Farm to Table',category:'still',label:'Graphic Design / Food & Agriculture',type:'image',src:'assets/still-23.webp',description:'A product-focused campaign for RosheAgro promoting fresh-farmed tilapia and catfish, with a direct WhatsApp call to action and a strong freshness-led visual identity.',tools:'Photoshop / CorelDRAW'},
+{id:'still-24',title:'Khaled Ayobola — 4th Birthday & Learning Design',category:'still',label:'Graphic Design / Birthday & Educational',type:'image',src:'assets/still-24.webp',description:'A personalised fourth-birthday design combining a celebratory portrait layout with a multiplication-table learning panel, balancing playful visual elements with practical educational content.',tools:'Photoshop / CorelDRAW'},
+{id:'still-25',title:'Only Sharpened Skills — Create Exceptional Value',category:'still',label:'Graphic Design / Typography',type:'image',src:'assets/still-25.webp',description:'A minimalist typographic motivational composition using a sculptural sharpened-pencil concept to reinforce the message of developing skills and creating exceptional value.',tools:'Photoshop / CorelDRAW'},
+  
+  
+  
   {id:'still-04',title:'Social Media Creative',category:'still',label:'Still / Design',type:'image',src:'assets/still-04.webp',description:'Social-first visual design with a strong headline hierarchy.',tools:'Photoshop / CorelDRAW'},
   {id:'still-05',title:'Promotional Design',category:'still',label:'Still / Design',type:'image',src:'assets/still-05.webp',description:'A promotional composition built around product and message.',tools:'Photoshop'},
   {id:'still-06',title:'Social Campaign',category:'still',label:'Still / Design',type:'image',src:'assets/still-06.webp',description:'Campaign artwork for digital distribution.',tools:'Photoshop / CorelDRAW'},
@@ -32,11 +40,11 @@ const PROJECTS = [
   {id:'still-20',  title:'Wedding Anniversary Creative', category:'still', label:'Graphic Design', type:'image', src:'assets/daystar-wedding-anniversary-01.jpg', description:'Wedding anniversary social media artwork created for Daystar Christian Centre, Mowokekere.', tools:'Photoshop / CorelDRAW' },
   
 
-  {id:'still-21',title:'OBW Studios — Professional Videography Services',category:'still',label:'Graphic Design / Promotional Campaign',type:'image',src:'assets/still-21.webp',description:'A promotional flyer for OBW Studios showcasing professional videography services, event coverage, fashion and lifestyle shoots, brand shoots, content creation and video editing. The composition uses a cinematic equipment-led visual direction with a strong service hierarchy.',tools:'Photoshop / CorelDRAW'},
-  {id:'still-22',title:'OBW Studios — Videography Campaign',category:'still',label:'Graphic Design / Promotional Campaign',type:'image',src:'assets/still-22.webp',description:'An alternative videography campaign creative that places the subject and camera setup at the centre of the visual story while maintaining clear service information and contact details.',tools:'Photoshop / CorelDRAW'},
-  {id:'still-23',title:'RosheAgro — Fresh from Farm to Table',category:'still',label:'Graphic Design / Food & Agriculture',type:'image',src:'assets/still-23.webp',description:'A product-focused campaign for RosheAgro promoting fresh-farmed tilapia and catfish, with a direct WhatsApp call to action and a strong freshness-led visual identity.',tools:'Photoshop / CorelDRAW'},
-  {id:'still-24',title:'Khaled Ayobola — 4th Birthday & Learning Design',category:'still',label:'Graphic Design / Birthday & Educational',type:'image',src:'assets/still-24.webp',description:'A personalised fourth-birthday design combining a celebratory portrait layout with a multiplication-table learning panel, balancing playful visual elements with practical educational content.',tools:'Photoshop / CorelDRAW'},
-  {id:'still-25',title:'Only Sharpened Skills — Create Exceptional Value',category:'still',label:'Graphic Design / Typography',type:'image',src:'assets/still-25.webp',description:'A minimalist typographic motivational composition using a sculptural sharpened-pencil concept to reinforce the message of developing skills and creating exceptional value.',tools:'Photoshop / CorelDRAW'},
+  
+  
+  
+  
+  
 
   {id:'motion-01',title:'Church Advert',category:'motion',label:'Motion Graphics',type:'youtube',src:'ET58YflUUX8',thumbnail:'assets/motion/motion-1.png', url:'https://youtu.be/ET58YflUUX8',description:'Animated social content combining typography, timing and visual transitions.',tools:'Capcut / Premiere Pro'},
   {id:'motion-02',title:'ProEducArt',category:'motion',label:'Motion Graphics',type:'youtube',src:'PI5UREqa0-E', thumbnail:'assets/motion/motion-2.jpg', url:'https://youtu.be/PI5UREqa0-E', description:'Motion-led educational/promotional content.',tools:'Capcut / Premiere Pro'},
