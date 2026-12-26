@@ -68,6 +68,8 @@ const STILL_GROUPS=[
   {id:'season-greetings',title:'Season’s Greetings',description:'Festive, holiday and seasonal greeting designs.'},
   {id:'promotional',title:'Promotional Flyers',description:'Business promotions, products, services and campaigns.'},
   {id:'uncategorised',title:'Other Still Designs',description:'Existing designs not yet assigned to one of the four flyer groups.'}
+  {id:"admin-aquasense-boxing-day-1798306556113",title:"aquaSense Boxing Day",category:'still',group:"season-greetings",label:"Graphic Design / Seasonal",type:'image',src:"assets/still/admin-aquasense-boxing-day-1798306556113.jpg",description:"hi",tools:'Photoshop / CorelDRAW'},
+
 ];
 const grid=document.getElementById('projectGrid');
 const filters=document.getElementById('projectFilters');
