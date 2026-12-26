@@ -11,11 +11,11 @@ const PROJECTS = [
   {id:'motion-aquasense-intro',title:'aquaSense+ — Digitising Aquaculture',category:'motion',label:'Motion Graphics / Brand Explainer',type:'youtube',src:'bPcEV2e40gs',thumbnail:'assets/motion/aquaSense+ intro-Cover.jpg',url:'https://youtube.com/shorts/bPcEV2e40gs',description:'A motion-graphics introduction to aquaSense+, a digital platform designed to digitise aquaculture through smarter farm management, digital records, financial tracking, production monitoring, analytics and market access.',tools:'Motion Graphics / Video Editing'},
 {id:'still-01',title:'Wedding Anniversary Creative',category:'still',label:'Still / Design',type:'image',src:'assets/still-01.webp',description:'A social and event-focused visual composition.',tools:'Photoshop / CorelDRAW'},
 {id:'still-02',title:'Editorial Layout',category:'still',label:'Still / Design',type:'image',src:'assets/still-02.webp',description:'Editorial-style composition built for clear visual hierarchy.',tools:'Photoshop / CorelDRAW'},
-{id:'still-03',title:'Campaign Creative',category:'still',label:'Still / Design',type:'image',src:'assets/still-03.webp',description:'Promotional creative designed for social communication.',tools:'Photoshop / CorelDRAW'},
-{id:'still-21',title:'OBW Studios — Professional Videography Services',category:'still',label:'Graphic Design / Promotional Campaign',type:'image',src:'assets/still-21.webp',description:'A promotional flyer for OBW Studios showcasing professional videography services, event coverage, fashion and lifestyle shoots, brand shoots, content creation and video editing. The composition uses a cinematic equipment-led visual direction with a strong service hierarchy.',tools:'Photoshop / CorelDRAW'},
-{id:'still-22',title:'OBW Studios — Videography Campaign',category:'still',label:'Graphic Design / Promotional Campaign',type:'image',src:'assets/still-22.webp',description:'An alternative videography campaign creative that places the subject and camera setup at the centre of the visual story while maintaining clear service information and contact details.',tools:'Photoshop / CorelDRAW'},
-{id:'still-23',title:'RosheAgro — Fresh from Farm to Table',category:'still',label:'Graphic Design / Food & Agriculture',type:'image',src:'assets/still-23.webp',description:'A product-focused campaign for RosheAgro promoting fresh-farmed tilapia and catfish, with a direct WhatsApp call to action and a strong freshness-led visual identity.',tools:'Photoshop / CorelDRAW'},
-{id:'still-24',title:'Khaled Ayobola — 4th Birthday & Learning Design',category:'still',label:'Graphic Design / Birthday & Educational',type:'image',src:'assets/still-24.webp',description:'A personalised fourth-birthday design combining a celebratory portrait layout with a multiplication-table learning panel, balancing playful visual elements with practical educational content.',tools:'Photoshop / CorelDRAW'},
+{id:'still-03',title:'Campaign Creative',category:'still',group:'promotional',label:'Still / Design',type:'image',src:'assets/still-03.webp',description:'Promotional creative designed for social communication.',tools:'Photoshop / CorelDRAW'},
+{id:'still-21',title:'OBW Studios — Professional Videography Services',category:'still',group:'promotional',label:'Graphic Design / Promotional Campaign',type:'image',src:'assets/still-21.webp',description:'A promotional flyer for OBW Studios showcasing professional videography services, event coverage, fashion and lifestyle shoots, brand shoots, content creation and video editing. The composition uses a cinematic equipment-led visual direction with a strong service hierarchy.',tools:'Photoshop / CorelDRAW'},
+{id:'still-22',title:'OBW Studios — Videography Campaign',category:'still',group:'promotional',label:'Graphic Design / Promotional Campaign',type:'image',src:'assets/still-22.webp',description:'An alternative videography campaign creative that places the subject and camera setup at the centre of the visual story while maintaining clear service information and contact details.',tools:'Photoshop / CorelDRAW'},
+{id:'still-23',title:'RosheAgro — Fresh from Farm to Table',category:'still',group:'promotional',label:'Graphic Design / Food & Agriculture',type:'image',src:'assets/still-23.webp',description:'A product-focused campaign for RosheAgro promoting fresh-farmed tilapia and catfish, with a direct WhatsApp call to action and a strong freshness-led visual identity.',tools:'Photoshop / CorelDRAW'},
+{id:'still-24',title:'Khaled Ayobola — 4th Birthday & Learning Design',category:'still',group:'birthday',label:'Graphic Design / Birthday & Educational',type:'image',src:'assets/still-24.webp',description:'A personalised fourth-birthday design combining a celebratory portrait layout with a multiplication-table learning panel, balancing playful visual elements with practical educational content.',tools:'Photoshop / CorelDRAW'},
 {id:'still-25',title:'Only Sharpened Skills — Create Exceptional Value',category:'still',label:'Graphic Design / Typography',type:'image',src:'assets/still-25.webp',description:'A minimalist typographic motivational composition using a sculptural sharpened-pencil concept to reinforce the message of developing skills and creating exceptional value.',tools:'Photoshop / CorelDRAW'},
   
   
@@ -30,8 +30,8 @@ const PROJECTS = [
   {id:'web-02',title:'YouTube Clone (HTML & CSS)',category:'front-end',label:'Front-End / Responsive Design',type:'image',src:'https://raw.githubusercontent.com/HGSTUDIOS/youtube-clone-html-css/main/screenshot.png',url:'https://hgstudios.github.io/youtube-clone-html-css/',description:'A clean, responsive recreation of the YouTube homepage built without JavaScript. I built it to practise frontend layout structuring, responsive design, Flexbox, CSS Grid, navigation and modern interface implementation.',tools:'HTML5 / CSS3 / Flexbox / Grid',linkLabel:'Visit live website ↗'},
   {id:'web-03',title:'JavaScript Product Search',category:'front-end',label:'Front-End / JavaScript',type:'image',src:'https://raw.githubusercontent.com/HGSTUDIOS/Javascript-Product-Search/main/assets/Images/screenshot1.png',url:'https://hgstudios.github.io/Javascript-Product-Search/',description:'A dynamic product-search web app designed to mimic the browsing and search experience of an e-commerce platform. I built it to practise JavaScript-driven interactions including instant search, category filtering, price sorting, responsive layouts and interactive product cards.',tools:'HTML5 / CSS3 / JavaScript',linkLabel:'Visit live website ↗'},
 
-  {id:'still-18',  title:'Birthday Celebration Creative',  category:'still',  label:'Graphic Design',  type:'image',  src:'assets/daystar-birthday-design-01.jpg',  description:'Birthday celebration artwork designed with a bold editorial composition and personalised visual treatment.',  tools:'Photoshop / CorelDRAW'  },
-  {id:'still-19', title:'Birthday Portrait Design',  category:'still',  label:'Graphic Design', type:'image',  src:'assets/daystar-birthday-design-02.jpg',  description:'Premium birthday portrait artwork combining photography, typography and elegant visual styling.',  tools:'Photoshop / CorelDRAW'  },
+  {id:'still-18',  title:'Birthday Celebration Creative',  category:'still',group:'birthday',  label:'Graphic Design',  type:'image',  src:'assets/daystar-birthday-design-01.jpg',  description:'Birthday celebration artwork designed with a bold editorial composition and personalised visual treatment.',  tools:'Photoshop / CorelDRAW'  },
+  {id:'still-19', title:'Birthday Portrait Design',  category:'still',group:'birthday',  label:'Graphic Design', type:'image',  src:'assets/daystar-birthday-design-02.jpg',  description:'Premium birthday portrait artwork combining photography, typography and elegant visual styling.',  tools:'Photoshop / CorelDRAW'  },
   {id:'still-20',  title:'Wedding Anniversary Creative', category:'still', label:'Graphic Design', type:'image', src:'assets/daystar-wedding-anniversary-01.jpg', description:'Wedding anniversary social media artwork created for Daystar Christian Centre, Mowokekere.', tools:'Photoshop / CorelDRAW' },
   
 
@@ -62,16 +62,30 @@ const PROJECTS = [
 ];
 
 const CATEGORY_LABELS={all:'All',still:'Still / Design',motion:'Motion Graphics','video-editing':'Video Editing','3d':'3D / Blender',uiux:'UI / UX','front-end':'Front-End'};
+const STILL_GROUPS=[
+  {id:'birthday',title:'Birthday Flyers',description:'Birthday celebrations, portraits and personalised designs.'},
+  {id:'new-month',title:'Happy New Month',description:'Monthly greeting and new-month creatives.'},
+  {id:'season-greetings',title:'Season’s Greetings',description:'Festive, holiday and seasonal greeting designs.'},
+  {id:'promotional',title:'Promotional Flyers',description:'Business promotions, products, services and campaigns.'},
+  {id:'uncategorised',title:'Other Still Designs',description:'Existing designs not yet assigned to one of the four flyer groups.'}
+];
 const grid=document.getElementById('projectGrid');
 const filters=document.getElementById('projectFilters');
 const count=document.getElementById('projectCount');
 let active=new URLSearchParams(location.search).get('category')||'all';
+let activeStillGroup=new URLSearchParams(location.search).get('group')||'';
 if(!CATEGORY_LABELS[active]) active='all';
-
+if(!STILL_GROUPS.some(g=>g.id===activeStillGroup)) activeStillGroup='';
+function setFilter(key){
+  active=key;activeStillGroup='';
+  history.replaceState(null,'',key==='all'?'projects.html':`projects.html?category=${encodeURIComponent(key)}`);
+  document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===key));
+  renderProjects();
+}
 Object.entries(CATEGORY_LABELS).forEach(([key,label])=>{
   const b=document.createElement('button');
-  b.className='filter'+(key===active?' active':''); b.dataset.filter=key; b.textContent=label;
-  b.addEventListener('click',()=>{active=key;history.replaceState(null,'',key==='all'?'projects.html':`projects.html?category=${encodeURIComponent(key)}`);document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderProjects();});
+  b.className='filter'+(key===active?' active':'');b.dataset.filter=key;b.textContent=label;
+  b.addEventListener('click',()=>setFilter(key));
   filters.appendChild(b);
 });
 
@@ -83,9 +97,39 @@ function mediaMarkup(p){
 }
 
 function renderProjects(){
-  const visible=PROJECTS.filter(p=>active==='all'||p.category===active);
-  count.textContent=`${visible.length} ${visible.length===1?'project':'projects'}`;
-  grid.innerHTML=visible.map(p=>`<article class="project-card reveal ${p.category==='front-end'?'web-project':''}"><div>${mediaMarkup(p)}</div><div class="work-meta"><span>${p.label}</span><strong>${p.title}</strong><button class="details-link" data-details="${p.id}">View project ↗</button></div></article>`).join('');
+  const stillItems=PROJECTS.filter(p=>p.category==='still');
+  const assigned=stillItems.filter(p=>p.group);
+  const unassigned=stillItems.filter(p=>!p.group);
+  const groupCounts=Object.fromEntries(STILL_GROUPS.map(g=>[g.id,stillItems.filter(p=>(p.group||'uncategorised')===g.id).length]));
+  if(active==='still'){
+    if(!activeStillGroup){
+      count.textContent=`${stillItems.length} designs · ${STILL_GROUPS.length} collections`;
+      grid.innerHTML=STILL_GROUPS.map(g=>{
+        const items=stillItems.filter(p=>(p.group||'uncategorised')===g.id);
+        const cover=items[0];
+        const preview=cover?mediaMarkup(cover):'<div class="collection-empty"><span>HG</span><small>COLLECTION</small></div>';
+        return `<article class="project-card collection-card reveal"><button class="collection-open" data-group="${g.id}" aria-label="Open ${g.title}"><div class="collection-preview">${preview}<span class="collection-count">${items.length} ${items.length===1?'design':'designs'}</span></div><div class="work-meta"><span>STILL / DESIGN COLLECTION</span><strong>${g.title}</strong><p>${g.description}</p><span class="collection-link">Explore collection ↗</span></div></button></article>`;
+      }).join('');
+      document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+      document.querySelectorAll('.collection-open').forEach(btn=>btn.addEventListener('click',()=>{
+        activeStillGroup=btn.dataset.group;
+        history.replaceState(null,'',`projects.html?category=still&group=${encodeURIComponent(activeStillGroup)}`);
+        renderProjects();
+      }));
+      return;
+    }
+    const group=STILL_GROUPS.find(g=>g.id===activeStillGroup);
+    const visible=stillItems.filter(p=>(p.group||'uncategorised')===activeStillGroup);
+    count.innerHTML=`<button class="collection-back" id="backToCollections">← All collections</button> · ${visible.length} designs`;
+    grid.innerHTML=`<div class="collection-heading"><span>STILL / DESIGN</span><h2>${group.title}</h2><p>${group.description}</p></div>`+visible.map(p=>`<article class="project-card reveal"><div>${mediaMarkup(p)}</div><div class="work-meta"><span>${p.label}</span><strong>${p.title}</strong><button class="details-link" data-details="${p.id}">View project ↗</button></div></article>`).join('');
+    document.getElementById('backToCollections').addEventListener('click',()=>{
+      activeStillGroup='';history.replaceState(null,'','projects.html?category=still');renderProjects();
+    });
+  }else{
+    const visible=PROJECTS.filter(p=>active==='all'||p.category===active);
+    count.textContent=`${visible.length} ${visible.length===1?'project':'projects'}`;
+    grid.innerHTML=visible.map(p=>`<article class="project-card reveal ${p.category==='front-end'?'web-project':''}"><div>${mediaMarkup(p)}</div><div class="work-meta"><span>${p.label}</span><strong>${p.title}</strong><button class="details-link" data-details="${p.id}">View project ↗</button></div></article>`).join('');
+  }
   document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
   document.querySelectorAll('.media-button').forEach(btn=>btn.addEventListener('click',()=>openMedia(PROJECTS.find(p=>p.id===btn.dataset.id))));
   document.querySelectorAll('.details-link').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();openProjectDetails(PROJECTS.find(p=>p.id===btn.dataset.details));}));
