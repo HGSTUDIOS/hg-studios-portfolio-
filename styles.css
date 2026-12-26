@@ -56,8 +56,7 @@
 .collection-open{display:block;width:100%;padding:0;text-align:left;color:inherit;background:#0e1016;border:1px solid var(--line);cursor:pointer;transition:transform .3s,border-color .3s}
 .collection-open:hover{transform:translateY(-5px);border-color:rgba(41,121,255,.5)}
 .collection-preview{position:relative;aspect-ratio:4/4.6;overflow:hidden;background:#11131a}
-.collection-preview .project-media{height:100%;aspect-ratio:auto;pointer-events:none}
-.collection-preview .project-media img{height:100%;object-fit:cover}
+.collection-cover-image{width:100%;height:100%;object-fit:cover;display:block}
 .collection-count{position:absolute;right:13px;bottom:13px;padding:8px 11px;background:rgba(8,9,13,.88);border:1px solid var(--line);font-size:10px;letter-spacing:.08em}
 .collection-empty{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at center,#1a2030,#0d0f15 65%);color:#f4f4ef}
 .collection-empty span{font-family:'Space Grotesk',sans-serif;font-size:clamp(65px,9vw,110px);font-weight:700;letter-spacing:-.1em}
