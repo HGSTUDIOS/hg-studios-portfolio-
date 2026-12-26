@@ -71,6 +71,8 @@ const STILL_GROUPS=[
   {id:'uncategorised',title:'Other Still Designs',description:'Existing designs not yet assigned to one of the four flyer groups.'}
 
 
+  {id:"admin-rosheagro-fish-bonanza-1798308662929",title:"Rosheagro Fish Bonanza",category:'still',group:"promotional",label:"Graphic Design / Promotional",type:'image',src:"assets/still/admin-rosheagro-fish-bonanza-1798308662929.jpg",description:"Project Overview:\n[What is this project, and what was it created for?]\n\nCreative Direction:\n[Describe the concept, visual approach, style or storytelling.]\n\nExecution:\n[Explain the process, techniques and important production details.]\n\nTools Used:\n[List the software and tools used.]\n\nOutcome:\n[Describe the final result or value delivered.]",tools:'Photoshop / CorelDRAW'},
+
 ];
 const grid=document.getElementById('projectGrid');
 const filters=document.getElementById('projectFilters');
