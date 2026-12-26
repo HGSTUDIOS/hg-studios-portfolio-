@@ -1,5 +1,5 @@
 // Set this to the deployed Cloudflare Worker URL after deployment.
-const API_BASE = "https://REPLACE-WITH-YOUR-WORKER.workers.dev";
+const API_BASE = "https://hg-studios-portfolio-admin.hgstudios.workers.dev";
 const loginPanel=document.getElementById("loginPanel");
 const appPanel=document.getElementById("appPanel");
 const statusEl=document.getElementById("status");
