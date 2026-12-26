@@ -36,21 +36,21 @@ async function publishProject(env,token,body){
   const mime=String(body.mimeType||"");
   const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[mime];
   if(!ext)throw new Error("Only JPG, PNG and WebP project images are accepted.");
-  const base64=String(body.base64||"").replace(/\\s/g,"");
+  const base64=String(body.base64||"").split(String.fromCharCode(92)+"s").join("");
   if(!base64||base64.length>11_200_000||!/^[A-Za-z0-9+/]+={0,2}$/.test(base64))throw new Error("The image is empty, invalid or exceeds the 8 MB limit.");
   let youtubeId="";
   if(url){
     const match=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})/i);
     if(match)youtubeId=match[1];
   }
-  const slug=title.toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,55)||"project";
+  const slug=title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,55)||"project";
   const stamp=Date.now();
   const id="admin-"+slug+"-"+stamp;
   const assetPath="assets/projects/"+id+"."+ext;
   const ref=await gh(env,token,`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`);
   const parent=await gh(env,token,`/repos/${OWNER}/${REPO}/git/commits/${ref.object.sha}`);
   const existing=await gh(env,token,`/repos/${OWNER}/${REPO}/contents/projects.js?ref=${BRANCH}`);
-  const binary=atob(existing.content.replace(/\\n/g,""));
+  const binary=atob(existing.content.split(String.fromCharCode(10)).join(""));
   const source=new TextDecoder().decode(Uint8Array.from(binary,char=>char.charCodeAt(0)));
   const projectsStart=source.indexOf("const PROJECTS = [");
   const marker="\n];";
@@ -60,8 +60,8 @@ async function publishProject(env,token,body){
   if(category==="still")project.group=group;
   if(youtubeId){project.thumbnail=assetPath;project.url=url;}
   else if(url)project.url=url;
-  const entry="  "+JSON.stringify(project)+",\\n";
-  const updated=source.slice(0,at)+"\\n"+entry+source.slice(at);
+  const entry="  "+JSON.stringify(project)+String.fromCharCode(44,10);
+  const updated=source.slice(0,at)+String.fromCharCode(10)+entry+source.slice(at);
   const [imageBlob,projectBlob]=await Promise.all([
     gh(env,token,`/repos/${OWNER}/${REPO}/git/blobs`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:base64,encoding:"base64"})}),
     gh(env,token,`/repos/${OWNER}/${REPO}/git/blobs`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:updated,encoding:"utf-8"})})
