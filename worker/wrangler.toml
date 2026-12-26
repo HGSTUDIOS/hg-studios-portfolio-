@@ -7,9 +7,9 @@ REPO_OWNER = "HGSTUDIOS"
 REPO_NAME = "hg-studios-portfolio-"
 BRANCH = "main"
 PUBLIC_ORIGIN = "https://hgstudios.github.io"
-WORKER_ORIGIN = "https://REPLACE-WITH-YOUR-WORKER.workers.dev"
+WORKER_ORIGIN = "https://hg-studios-portfolio-admin.hgstudios.workers.dev"
 ADMIN_GITHUB_LOGIN = "hgstudios"
 
 [[kv_namespaces]]
 binding = "SESSIONS"
-id = "REPLACE-WITH-CLOUDFLARE-KV-NAMESPACE-ID"
+id = "80ea965a68724b9cbefa0b5d09d380fc"
