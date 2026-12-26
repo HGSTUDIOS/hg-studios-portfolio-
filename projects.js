@@ -60,6 +60,9 @@ const PROJECTS = [
   
 
   {id:"admin-aquasense-boxing-day-1798306556113",title:"aquaSense Boxing Day",category:'still',group:"season-greetings",label:"Graphic Design / Seasonal",type:'image',src:"assets/still/admin-aquasense-boxing-day-1798306556113.jpg",description:"hi",tools:'Photoshop / CorelDRAW'},
+{id:"admin-rosheagro-fish-bonanza-1798308662929",title:"Rosheagro Fish Bonanza",category:'still',group:"promotional",label:"Graphic Design / Promotional",type:'image',src:"assets/still/admin-rosheagro-fish-bonanza-1798308662929.jpg",description:"Project Overview:\n[What is this project, and what was it created for?]\n\nCreative Direction:\n[Describe the concept, visual approach, style or storytelling.]\n\nExecution:\n[Explain the process, techniques and important production details.]\n\nTools Used:\n[List the software and tools used.]\n\nOutcome:\n[Describe the final result or value delivered.]",tools:'Photoshop / CorelDRAW'},
+  {id:"admin-rosheagro-bonanza-1798316239911",title:"Rosheagro Bonanza",category:'still',group:"promotional",label:"Graphic Design / Promotional",type:'image',src:"assets/still/admin-rosheagro-bonanza-1798316239911.png",description:"Design to meet the needs of the customers in a way they can easily relate to.",tools:'Photoshop / CorelDRAW'},
+];
 ];
 
 const CATEGORY_LABELS={all:'All',still:'Still / Design',motion:'Motion Graphics','video-editing':'Video Editing','3d':'3D / Blender',uiux:'UI / UX','front-end':'Front-End'};
@@ -68,13 +71,7 @@ const STILL_GROUPS=[
   {id:'new-month',title:'Happy New Month',description:'Monthly greeting and new-month creatives.'},
   {id:'season-greetings',title:'Season’s Greetings',description:'Festive, holiday and seasonal greeting designs.'},
   {id:'promotional',title:'Promotional Flyers',description:'Business promotions, products, services and campaigns.'},
-  {id:'uncategorised',title:'Other Still Designs',description:'Existing designs not yet assigned to one of the four flyer groups.'}
-
-
-  {id:"admin-rosheagro-fish-bonanza-1798308662929",title:"Rosheagro Fish Bonanza",category:'still',group:"promotional",label:"Graphic Design / Promotional",type:'image',src:"assets/still/admin-rosheagro-fish-bonanza-1798308662929.jpg",description:"Project Overview:\n[What is this project, and what was it created for?]\n\nCreative Direction:\n[Describe the concept, visual approach, style or storytelling.]\n\nExecution:\n[Explain the process, techniques and important production details.]\n\nTools Used:\n[List the software and tools used.]\n\nOutcome:\n[Describe the final result or value delivered.]",tools:'Photoshop / CorelDRAW'},
-
-  {id:"admin-rosheagro-bonanza-1798316239911",title:"Rosheagro Bonanza",category:'still',group:"promotional",label:"Graphic Design / Promotional",type:'image',src:"assets/still/admin-rosheagro-bonanza-1798316239911.png",description:"Design to meet the needs of the customers in a way they can easily relate to.",tools:'Photoshop / CorelDRAW'},
-
+  {id:'uncategorised',title:'Other Still Designs',description:'Existing designs not yet assigned to one of the four flyer groups.'} 
 ];
 const grid=document.getElementById('projectGrid');
 const filters=document.getElementById('projectFilters');
