@@ -73,6 +73,8 @@ const STILL_GROUPS=[
 
   {id:"admin-rosheagro-fish-bonanza-1798308662929",title:"Rosheagro Fish Bonanza",category:'still',group:"promotional",label:"Graphic Design / Promotional",type:'image',src:"assets/still/admin-rosheagro-fish-bonanza-1798308662929.jpg",description:"Project Overview:\n[What is this project, and what was it created for?]\n\nCreative Direction:\n[Describe the concept, visual approach, style or storytelling.]\n\nExecution:\n[Explain the process, techniques and important production details.]\n\nTools Used:\n[List the software and tools used.]\n\nOutcome:\n[Describe the final result or value delivered.]",tools:'Photoshop / CorelDRAW'},
 
+  {id:"admin-rosheagro-bonanza-1798316239911",title:"Rosheagro Bonanza",category:'still',group:"promotional",label:"Graphic Design / Promotional",type:'image',src:"assets/still/admin-rosheagro-bonanza-1798316239911.png",description:"Design to meet the needs of the customers in a way they can easily relate to.",tools:'Photoshop / CorelDRAW'},
+
 ];
 const grid=document.getElementById('projectGrid');
 const filters=document.getElementById('projectFilters');
