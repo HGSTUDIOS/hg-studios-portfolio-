@@ -43,7 +43,6 @@ const PROJECTS = [
 
   {id:'motion-01',title:'Church Advert',category:'motion',label:'Motion Graphics',type:'youtube',src:'ET58YflUUX8',thumbnail:'assets/motion/motion-1.png', url:'https://youtu.be/ET58YflUUX8',description:'Animated social content combining typography, timing and visual transitions.',tools:'Capcut / Premiere Pro'},
   {id:'motion-02',title:'ProEducArt',category:'motion',label:'Motion Graphics',type:'youtube',src:'PI5UREqa0-E', thumbnail:'assets/motion/motion-2.jpg', url:'https://youtu.be/PI5UREqa0-E', description:'Motion-led educational/promotional content.',tools:'Capcut / Premiere Pro'},
-  {id:'motion-03',title:'Motion Graphics Reel',category:'motion',label:'Motion Graphics / Instagram Reel',type:'instagram',src:'DfQU_sKKIUK',url:'https://www.instagram.com/reel/DfQU_sKKIUK/',description:'A motion graphics project published on Instagram. Open the embedded reel to watch the original video.',tools:'Motion Graphics'},
   
 
   {id:'3d-04',title:'Character Posing Animation',category:'3d',label:'3D / Character Animation',type:'video',src:'assets/Posing Animation.mkv',poster:'assets/posing-animation-thumb.jpg',description:'A short character animation study focused on posing and body language. The model moves through a series of distinct poses, using balance, silhouette and controlled movement to explore character presentation.',tools:'Blender'},
