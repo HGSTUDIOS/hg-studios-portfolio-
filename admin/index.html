@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Portfolio Admin — HG Studios</title>
+  <link rel="icon" href="../assets/hg-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img src="../assets/logo.png" alt="HG Studios"></a>
+    <span>PORTFOLIO ADMIN</span>
+    <a href="../projects.html">View portfolio ↗</a>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">HG STUDIOS / CONTENT MANAGEMENT</p>
+      <h1>Manage your <em>work.</em></h1>
+      <p>Upload a design and publish it directly to the right Still / Design collection.</p>
+    </section>
+    <section id="loginPanel" class="panel login-panel" hidden>
+      <div class="panel-icon">GH</div>
+      <h2>Admin sign in</h2>
+      <p>Sign in with the authorised GitHub account to manage portfolio content.</p>
+      <button id="loginButton" class="primary">Continue with GitHub</button>
+      <small>Access is restricted by the server to the configured GitHub username.</small>
+    </section>
+    <section id="appPanel" class="panel" hidden>
+      <div class="panel-head">
+        <div><p class="eyebrow">SIGNED IN</p><h2 id="accountName">Your account</h2></div>
+        <button id="logoutButton" class="quiet">Sign out</button>
+      </div>
+      <form id="uploadForm">
+        <div class="form-heading"><span>01</span><div><h2>New design</h2><p>Choose the flyer, give it a title and select its collection.</p></div></div>
+        <label class="upload-zone" for="imageFile">
+          <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp" required>
+          <span class="upload-symbol">＋</span>
+          <strong id="filePrompt">Choose a flyer image</strong>
+          <small>JPG, PNG or WebP · maximum 8 MB</small>
+          <img id="imagePreview" alt="Selected flyer preview" hidden>
+        </label>
+        <div class="fields">
+          <label>Project title<input id="title" name="title" maxlength="100" placeholder="e.g. 2027 Admission Campaign" required></label>
+          <label>Still / Design collection
+            <select id="group" name="group" required>
+              <option value="birthday">Birthday Flyers</option>
+              <option value="new-month">Happy New Month</option>
+              <option value="season-greetings">Season's Greetings</option>
+              <option value="promotional">Promotional Flyers</option>
+            </select>
+          </label>
+          <label class="full">Description <span class="optional">Optional</span><textarea id="description" name="description" rows="4" maxlength="500" placeholder="Briefly describe the design..."></textarea></label>
+        </div>
+        <div class="form-actions"><p id="status" role="status" aria-live="polite">Your changes will be committed to the portfolio repository.</p><button id="publishButton" class="primary" type="submit">Publish design ↗</button></div>
+      </form>
+    </section>
+    <p class="footnote">Private management interface · HG Studios</p>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
