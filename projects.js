@@ -7,6 +7,7 @@
   Supported types: image, video, youtube.
 */
 const PROJECTS = [
+  {id:'motion-aquasense-learning',title:'aquaSense+ — How to Use the Learning Feature',category:'motion',label:'Motion Graphics / Product Explainer',type:'youtube',src:'IzDsH82_Es8',url:'https://youtube.com/shorts/IzDsH82_Es8',description:'A step-by-step explainer video showing users how to use the Learning feature in aquaSense+.',tools:'Motion Graphics / Video Editing'},
   {id:'motion-aquasense-intro',title:'aquaSense+ — Digitising Aquaculture',category:'motion',label:'Motion Graphics / Brand Explainer',type:'youtube',src:'bPcEV2e40gs',thumbnail:'assets/motion/aquaSense+ intro-Cover.jpg',url:'https://youtube.com/shorts/bPcEV2e40gs',description:'A motion-graphics introduction to aquaSense+, a digital platform designed to digitise aquaculture through smarter farm management, digital records, financial tracking, production monitoring, analytics and market access.',tools:'Motion Graphics / Video Editing'},
 {id:'still-01',title:'Wedding Anniversary Creative',category:'still',label:'Still / Design',type:'image',src:'assets/still-01.webp',description:'A social and event-focused visual composition.',tools:'Photoshop / CorelDRAW'},
 {id:'still-02',title:'Editorial Layout',category:'still',label:'Still / Design',type:'image',src:'assets/still-02.webp',description:'Editorial-style composition built for clear visual hierarchy.',tools:'Photoshop / CorelDRAW'},
