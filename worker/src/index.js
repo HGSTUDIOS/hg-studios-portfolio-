@@ -53,7 +53,7 @@ async function publishProject(env,token,body){
   const binary=atob(existing.content.replace(/\\n/g,""));
   const source=new TextDecoder().decode(Uint8Array.from(binary,char=>char.charCodeAt(0)));
   const projectsStart=source.indexOf("const PROJECTS = [");
-  const marker="\\n];";
+  const marker="\n];";
   const at=projectsStart<0?-1:source.indexOf(marker,projectsStart);
   if(at<0)throw new Error("Could not safely locate the PROJECTS array in projects.js.");
   const project={id,title,category,label,type:youtubeId?"youtube":"image",src:youtubeId||assetPath,description,tools:tools||"—"};
