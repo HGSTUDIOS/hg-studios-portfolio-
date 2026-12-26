@@ -107,7 +107,7 @@ function renderProjects(){
       grid.innerHTML=STILL_GROUPS.map(g=>{
         const items=stillItems.filter(p=>(p.group||'uncategorised')===g.id);
         const cover=items[0];
-        const preview=cover?mediaMarkup(cover):'<div class="collection-empty"><span>HG</span><small>COLLECTION</small></div>';
+        const preview=cover?`<img class="collection-cover-image" src="${cover.src}" alt="${g.title} collection cover" loading="lazy">`:'<div class="collection-empty"><span>HG</span><small>COLLECTION</small></div>';
         return `<article class="project-card collection-card reveal"><button class="collection-open" data-group="${g.id}" aria-label="Open ${g.title}"><div class="collection-preview">${preview}<span class="collection-count">${items.length} ${items.length===1?'design':'designs'}</span></div><div class="work-meta"><span>STILL / DESIGN COLLECTION</span><strong>${g.title}</strong><p>${g.description}</p><span class="collection-link">Explore collection ↗</span></div></button></article>`;
       }).join('');
       document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
