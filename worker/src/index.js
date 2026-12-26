@@ -30,7 +30,7 @@ async function publishProject(env,token,body){
   const ref=await gh(env,token,`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`);
   const parent=await gh(env,token,`/repos/${OWNER}/${REPO}/git/commits/${ref.object.sha}`);
   const existing=await gh(env,token,`/repos/${OWNER}/${REPO}/contents/projects.js?ref=${BRANCH}`);
-  const source=decodeURIComponent(escape(atob(existing.content.replace(/\n/g,""))));
+  const binary=atob(existing.content.replace(/\n/g,""));\n  const source=new TextDecoder().decode(Uint8Array.from(binary,char=>char.charCodeAt(0)));
   const marker="\n];";
   const at=source.lastIndexOf(marker);
   if(at<0)throw new Error("Could not safely locate the project list in projects.js.");
