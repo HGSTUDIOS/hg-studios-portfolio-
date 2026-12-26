@@ -1,0 +1,15 @@
+name = "hg-studios-portfolio-admin"
+main = "src/index.js"
+compatibility_date = "2026-12-26"
+
+[vars]
+REPO_OWNER = "HGSTUDIOS"
+REPO_NAME = "hg-studios-portfolio-"
+BRANCH = "main"
+PUBLIC_ORIGIN = "https://hgstudios.github.io"
+WORKER_ORIGIN = "https://REPLACE-WITH-YOUR-WORKER.workers.dev"
+ADMIN_GITHUB_LOGIN = "SET-YOUR-GITHUB-USERNAME"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "REPLACE-WITH-CLOUDFLARE-KV-NAMESPACE-ID"
