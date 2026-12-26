@@ -9,7 +9,7 @@ const GROUPS={
 };
 const cors=(env)=>({"Access-Control-Allow-Origin":env.PUBLIC_ORIGIN,"Access-Control-Allow-Credentials":"true","Access-Control-Allow-Headers":"Content-Type","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Vary":"Origin"});
 function response(data,status,env){return new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store",...cors(env)}});}
-function cookie(name,value,extra=""){return name+"="+value+"; Path=/; HttpOnly; Secure; SameSite=Lax"+extra;}
+function cookie(name,value,extra=""){return name+"="+value+"; Path=/; HttpOnly; Secure; SameSite=None"+extra;}
 function randomId(){const bytes=crypto.getRandomValues(new Uint8Array(32));return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");}
 async function gh(env,token,path,options={}){const r=await fetch("https://api.github.com"+path,{...options,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28","User-Agent":"HG-Studios-Portfolio-Admin",...(options.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.message||"GitHub API request failed ("+r.status+").");return data;}
 async function getSession(request,env){const raw=request.headers.get("Cookie")||"";const match=raw.match(/(?:^|; )hg_admin=([a-f0-9]{64})/);if(!match)return null;const key="session:"+match[1];const value=await env.SESSIONS.get(key);if(!value)return null;const session=JSON.parse(value);if(session.expires<Date.now()){await env.SESSIONS.delete(key);return null;}return {...session,key};}
