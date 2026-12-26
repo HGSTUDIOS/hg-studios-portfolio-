@@ -14,38 +14,62 @@ function randomId(){const bytes=crypto.getRandomValues(new Uint8Array(32));retur
 async function gh(env,token,path,options={}){const r=await fetch("https://api.github.com"+path,{...options,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28","User-Agent":"HG-Studios-Portfolio-Admin",...(options.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.message||"GitHub API request failed ("+r.status+").");return data;}
 async function getSession(request,env){const raw=request.headers.get("Cookie")||"";const match=raw.match(/(?:^|; )hg_admin=([a-f0-9]{64})/);if(!match)return null;const key="session:"+match[1];const value=await env.SESSIONS.get(key);if(!value)return null;const session=JSON.parse(value);if(session.expires<Date.now()){await env.SESSIONS.delete(key);return null;}return {...session,key};}
 async function requireOrigin(request,env){return request.headers.get("Origin")===env.PUBLIC_ORIGIN;}
+const CATEGORIES={
+  still:{title:"Still / Design",label:"Graphic Design"},
+  motion:{title:"Motion Graphics",label:"Motion Graphics"},
+  "video-editing":{title:"Video Editing",label:"Video Editing"},
+  "3d":{title:"3D / Blender",label:"3D / Blender"},
+  uiux:{title:"UI / UX",label:"UI / UX"},
+  "front-end":{title:"Front-End",label:"Front-End"}
+};
 async function publishProject(env,token,body){
-  const title=String(body.title||"").trim().slice(0,100),description=String(body.description||"").trim().slice(0,500),group=String(body.group||"");
+  const title=String(body.title||"").trim().slice(0,100);
+  const description=String(body.description||"").trim().slice(0,500);
+  const category=String(body.category||"");
+  const group=String(body.group||"");
+  const url=String(body.url||"").trim().slice(0,500);
+  const tools=String(body.tools||"").trim().slice(0,120);
+  const label=String(body.label||"").trim().slice(0,100)||CATEGORIES[category]?.label||"Creative Project";
   if(!title)throw new Error("A project title is required.");
-  if(!GROUPS[group])throw new Error("Select a valid flyer collection.");
+  if(!CATEGORIES[category])throw new Error("Select a valid project category.");
+  if(category==="still"&&!GROUPS[group])throw new Error("Select a valid Still / Design collection.");
   const mime=String(body.mimeType||"");
   const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[mime];
-  if(!ext)throw new Error("Only JPG, PNG and WebP images are accepted.");
-  const base64=String(body.base64||"").replace(/\s/g,"");
+  if(!ext)throw new Error("Only JPG, PNG and WebP project images are accepted.");
+  const base64=String(body.base64||"").replace(/\\s/g,"");
   if(!base64||base64.length>11_200_000||!/^[A-Za-z0-9+/]+={0,2}$/.test(base64))throw new Error("The image is empty, invalid or exceeds the 8 MB limit.");
-  const slug=title.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,55)||"flyer";
+  let youtubeId="";
+  if(url){
+    const match=url.match(/(?:youtu\\.be\\/|youtube\\.com\\/(?:watch\\?(?:.*&)?v=|shorts\\/|embed\\/|live\\/))([A-Za-z0-9_-]{11})/i);
+    if(match)youtubeId=match[1];
+  }
+  const slug=title.toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,55)||"project";
   const stamp=Date.now();
   const id="admin-"+slug+"-"+stamp;
-  const assetPath="assets/still/"+id+"."+ext;
+  const assetPath="assets/projects/"+id+"."+ext;
   const ref=await gh(env,token,`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`);
   const parent=await gh(env,token,`/repos/${OWNER}/${REPO}/git/commits/${ref.object.sha}`);
   const existing=await gh(env,token,`/repos/${OWNER}/${REPO}/contents/projects.js?ref=${BRANCH}`);
-  const binary=atob(existing.content.replace(/\n/g,""));
+  const binary=atob(existing.content.replace(/\\n/g,""));
   const source=new TextDecoder().decode(Uint8Array.from(binary,char=>char.charCodeAt(0)));
-  const marker="\n];";
   const projectsStart=source.indexOf("const PROJECTS = [");
+  const marker="\\n];";
   const at=projectsStart<0?-1:source.indexOf(marker,projectsStart);
   if(at<0)throw new Error("Could not safely locate the PROJECTS array in projects.js.");
-  const entry="  {id:"+JSON.stringify(id)+",title:"+JSON.stringify(title)+",category:'still',group:"+JSON.stringify(group)+",label:"+JSON.stringify(GROUPS[group].label)+",type:'image',src:"+JSON.stringify(assetPath)+",description:"+JSON.stringify(description)+",tools:'Photoshop / CorelDRAW'},\n";
-  const updated=source.slice(0,at)+"\n"+entry+source.slice(at);
+  const project={id,title,category,label,type:youtubeId?"youtube":"image",src:youtubeId||assetPath,description,tools:tools||"—"};
+  if(category==="still")project.group=group;
+  if(youtubeId){project.thumbnail=assetPath;project.url=url;}
+  else if(url)project.url=url;
+  const entry="  "+JSON.stringify(project)+",\\n";
+  const updated=source.slice(0,at)+"\\n"+entry+source.slice(at);
   const [imageBlob,projectBlob]=await Promise.all([
     gh(env,token,`/repos/${OWNER}/${REPO}/git/blobs`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:base64,encoding:"base64"})}),
     gh(env,token,`/repos/${OWNER}/${REPO}/git/blobs`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:updated,encoding:"utf-8"})})
   ]);
   const tree=await gh(env,token,`/repos/${OWNER}/${REPO}/git/trees`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({base_tree:parent.tree.sha,tree:[{path:assetPath,mode:"100644",type:"blob",sha:imageBlob.sha},{path:"projects.js",mode:"100644",type:"blob",sha:projectBlob.sha}]})});
-  const commit=await gh(env,token,`/repos/${OWNER}/${REPO}/git/commits`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Add "+title+" to "+GROUPS[group].title,tree:tree.sha,parents:[ref.object.sha]})});
+  const commit=await gh(env,token,`/repos/${OWNER}/${REPO}/git/commits`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Add "+title+" to "+CATEGORIES[category].title,tree:tree.sha,parents:[ref.object.sha]})});
   await gh(env,token,`/repos/${OWNER}/${REPO}/git/refs/heads/${BRANCH}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({sha:commit.sha,force:false})});
-  return {id,collection:GROUPS[group].title,commit:commit.sha};
+  return {id,categoryLabel:CATEGORIES[category].title,commit:commit.sha};
 }
 export default {
  async fetch(request,env){
