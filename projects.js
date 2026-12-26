@@ -7,6 +7,7 @@
   Supported types: image, video, youtube.
 */
 const PROJECTS = [
+  {id:'motion-aquasense-intro',title:'aquaSense+ — Connecting the Fragments',category:'motion',label:'Motion Graphics / Brand Explainer',type:'youtube',src:'bPcEV2e40gs',thumbnail:'assets/motion/aquaSense+ intro-Cover.jpg',url:'https://youtube.com/shorts/bPcEV2e40gs',description:'A short motion-graphics introduction to aquaSense+, presenting how the platform connects key parts of the aquaculture ecosystem through farm management, technical support and market access.',tools:'Motion Graphics / Video Editing'},
 {id:'still-01',title:'Wedding Anniversary Creative',category:'still',label:'Still / Design',type:'image',src:'assets/still-01.webp',description:'A social and event-focused visual composition.',tools:'Photoshop / CorelDRAW'},
 {id:'still-02',title:'Editorial Layout',category:'still',label:'Still / Design',type:'image',src:'assets/still-02.webp',description:'Editorial-style composition built for clear visual hierarchy.',tools:'Photoshop / CorelDRAW'},
 {id:'still-03',title:'Campaign Creative',category:'still',label:'Still / Design',type:'image',src:'assets/still-03.webp',description:'Promotional creative designed for social communication.',tools:'Photoshop / CorelDRAW'},
