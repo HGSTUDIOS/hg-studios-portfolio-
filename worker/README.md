@@ -7,7 +7,7 @@ The admin UI is hosted at `/admin/`. The Cloudflare Worker handles GitHub OAuth,
 1. In GitHub, create an **OAuth App** under the account that owns the portfolio. Set:
    - Homepage URL: `https://hgstudios.github.io/hg-studios-portfolio-/admin/`
    - Authorization callback URL: the Worker URL followed by `/auth/callback`.
-2. In Cloudflare, create a KV namespace named `HG_STUDIOS_ADMIN_SESSIONS`. Copy its ID into `kv_namespaces[0].id` in `wrangler.toml`.
+2. In Cloudflare, create a KV namespace named `HG_STUDIOS_ADMIN_SESSIONS` from the Worker directory:\n   ```sh\n   wrangler kv namespace create HG_STUDIOS_ADMIN_SESSIONS\n   ```\n   Copy the returned ID into `kv_namespaces[0].id` in `wrangler.toml`.
 3. Install Wrangler and authenticate:
    ```sh
    npm install -g wrangler
