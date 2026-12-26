@@ -40,7 +40,7 @@ async function publishProject(env,token,body){
   if(!base64||base64.length>11_200_000||!/^[A-Za-z0-9+/]+={0,2}$/.test(base64))throw new Error("The image is empty, invalid or exceeds the 8 MB limit.");
   let youtubeId="";
   if(url){
-    const match=url.match(/(?:youtu\\.be\\/|youtube\\.com\\/(?:watch\\?(?:.*&)?v=|shorts\\/|embed\\/|live\\/))([A-Za-z0-9_-]{11})/i);
+    const match=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})/i);
     if(match)youtubeId=match[1];
   }
   const slug=title.toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,55)||"project";
