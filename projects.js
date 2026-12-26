@@ -59,6 +59,7 @@ const PROJECTS = [
   {id:'video-03',title:'Blender Basics for Beginners',category:'video-editing',label:'Video / Education',type:'youtube',src:'Mg5HOixIdls',url:'https://youtu.be/Mg5HOixIdls',description:'Educational video content introducing Blender fundamentals.',tools:'Blender / Video Editing'},
   
 
+  {id:"admin-aquasense-boxing-day-1798306556113",title:"aquaSense Boxing Day",category:'still',group:"season-greetings",label:"Graphic Design / Seasonal",type:'image',src:"assets/still/admin-aquasense-boxing-day-1798306556113.jpg",description:"hi",tools:'Photoshop / CorelDRAW'},
 ];
 
 const CATEGORY_LABELS={all:'All',still:'Still / Design',motion:'Motion Graphics','video-editing':'Video Editing','3d':'3D / Blender',uiux:'UI / UX','front-end':'Front-End'};
@@ -68,7 +69,7 @@ const STILL_GROUPS=[
   {id:'season-greetings',title:'Season’s Greetings',description:'Festive, holiday and seasonal greeting designs.'},
   {id:'promotional',title:'Promotional Flyers',description:'Business promotions, products, services and campaigns.'},
   {id:'uncategorised',title:'Other Still Designs',description:'Existing designs not yet assigned to one of the four flyer groups.'}
-  {id:"admin-aquasense-boxing-day-1798306556113",title:"aquaSense Boxing Day",category:'still',group:"season-greetings",label:"Graphic Design / Seasonal",type:'image',src:"assets/still/admin-aquasense-boxing-day-1798306556113.jpg",description:"hi",tools:'Photoshop / CorelDRAW'},
+
 
 ];
 const grid=document.getElementById('projectGrid');
