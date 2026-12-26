@@ -33,8 +33,9 @@ async function publishProject(env,token,body){
   const binary=atob(existing.content.replace(/\n/g,""));
   const source=new TextDecoder().decode(Uint8Array.from(binary,char=>char.charCodeAt(0)));
   const marker="\n];";
-  const at=source.lastIndexOf(marker);
-  if(at<0)throw new Error("Could not safely locate the project list in projects.js.");
+  const projectsStart=source.indexOf("const PROJECTS = [");
+  const at=projectsStart<0?-1:source.indexOf(marker,projectsStart);
+  if(at<0)throw new Error("Could not safely locate the PROJECTS array in projects.js.");
   const entry="  {id:"+JSON.stringify(id)+",title:"+JSON.stringify(title)+",category:'still',group:"+JSON.stringify(group)+",label:"+JSON.stringify(GROUPS[group].label)+",type:'image',src:"+JSON.stringify(assetPath)+",description:"+JSON.stringify(description)+",tools:'Photoshop / CorelDRAW'},\n";
   const updated=source.slice(0,at)+"\n"+entry+source.slice(at);
   const [imageBlob,projectBlob]=await Promise.all([
