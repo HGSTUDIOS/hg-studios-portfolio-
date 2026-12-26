@@ -8,7 +8,7 @@ REPO_NAME = "hg-studios-portfolio-"
 BRANCH = "main"
 PUBLIC_ORIGIN = "https://hgstudios.github.io"
 WORKER_ORIGIN = "https://REPLACE-WITH-YOUR-WORKER.workers.dev"
-ADMIN_GITHUB_LOGIN = "SET-YOUR-GITHUB-USERNAME"
+ADMIN_GITHUB_LOGIN = "hgstudios"
 
 [[kv_namespaces]]
 binding = "SESSIONS"
