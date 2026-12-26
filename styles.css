@@ -49,3 +49,27 @@
 .instagram-detail{width:100%;height:100%;min-height:520px;display:grid;place-items:center;background:#07080b}
 .instagram-detail iframe{width:100%;height:100%;min-height:520px;max-height:78vh;border:0}
 @media(max-width:760px){.instagram-detail,.instagram-detail iframe{min-height:480px}}
+
+
+/* Still / Design flyer collections */
+.collection-card{grid-column:span 4!important}
+.collection-open{display:block;width:100%;padding:0;text-align:left;color:inherit;background:#0e1016;border:1px solid var(--line);cursor:pointer;transition:transform .3s,border-color .3s}
+.collection-open:hover{transform:translateY(-5px);border-color:rgba(41,121,255,.5)}
+.collection-preview{position:relative;aspect-ratio:4/4.6;overflow:hidden;background:#11131a}
+.collection-preview .project-media{height:100%;aspect-ratio:auto;pointer-events:none}
+.collection-preview .project-media img{height:100%;object-fit:cover}
+.collection-count{position:absolute;right:13px;bottom:13px;padding:8px 11px;background:rgba(8,9,13,.88);border:1px solid var(--line);font-size:10px;letter-spacing:.08em}
+.collection-empty{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at center,#1a2030,#0d0f15 65%);color:#f4f4ef}
+.collection-empty span{font-family:'Space Grotesk',sans-serif;font-size:clamp(65px,9vw,110px);font-weight:700;letter-spacing:-.1em}
+.collection-empty small{font-size:9px;letter-spacing:.3em;color:#858994}
+.collection-card .work-meta{padding:20px}
+.collection-card .work-meta p,.collection-heading p{color:#858994;font-size:13px;line-height:1.6;margin:10px 0}
+.collection-link{display:block;margin-top:17px;color:#f4f4ef;font-size:11px;letter-spacing:.06em}
+.collection-heading{grid-column:1/-1;padding:5px 0 20px}
+.collection-heading>span{font-size:10px;letter-spacing:.18em;color:#858994}
+.collection-heading h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,4vw,52px);margin:12px 0}
+.collection-heading p{max-width:560px}
+.collection-back{background:none;border:0;padding:0;color:#c5c8d0;cursor:pointer;font:inherit}
+.collection-back:hover{color:#fff}
+@media(max-width:900px){.collection-card{grid-column:span 6!important}}
+@media(max-width:600px){.collection-card{grid-column:span 12!important}.collection-card .work-meta{padding:16px}}
